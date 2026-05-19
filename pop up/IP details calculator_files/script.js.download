@@ -1,0 +1,54 @@
+// var ipInput = document.querySelector(".ipAdress");
+var ip = prompt("please iput bla bla bla");
+
+const ipAddressArr = ip.split("/");
+
+const [ , slash] = ipAddressArr;
+
+const binarPow = [128,64,32,16,8,4,2,1];
+
+function generateMask(slashValue){
+
+    const mteli = Math.floor(slashValue/8);
+    const nashti = slashValue % 8;
+
+    let sum = 0;
+    binarPow.forEach((el,index) => {
+        if(index < nashti){
+            sum += el;
+        }
+    })
+
+    let mask =""
+    switch(mteli){
+        case 0:
+            mask = `${sum}.0.0.0`
+            break;
+        case 1 :
+            mask = `255.${sum}.0.0`
+            break;
+        case 2:
+            mask = `255.255.${sum}.0`
+            break;
+        case 3:
+            mask = `255.255.255.${sum}`
+            break;
+        case 4:
+            mask =`255.255.255.255`
+            break;
+    }
+}
+// function generateWildMask(mask){
+//     return mask.split(".").map(el => 255 - +el).join(".")
+// }
+
+// function generateNetwork(ipAddress, maskAddress){
+//     const ipArr = ipAddress.split(".");
+//     const maskArr = maskAddress.split(".");
+//     return ipArr.map((el,index) => +el & +maskArr[index]).join(".");
+// }
+
+
+const maskStr = generateMask(+slash);
+// const wildMask = generateWildMask(maskStr);
+// const netAddress = generateNetwork(ipStr, maskStr);
